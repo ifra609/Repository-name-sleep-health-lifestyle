@@ -4,7 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
     // --- API Configuration & State ---
-    const DEFAULT_API_URL = "http://localhost:5000";
+    const DEFAULT_API_URL = "https://ifra609-sleep-health-backend.hf.space";
     let apiBaseUrl = localStorage.getItem("sleep_analyzer_api_url") || DEFAULT_API_URL;
     let isServerOnline = false;
 
