@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Health & Lifestyle Analyzer 😴</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-container"></div>
+    
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <span class="logo-emoji">😴</span>
+                <h1> Health & Lifestyle Analyzer</span></h1>
+            </div>
+            
+            <div class="server-status-widget">
+                <span id="server-status-dot" class="status-dot offline"></span>
+                <span id="server-status-text">Backend: Checking...</span>
+                <button id="settings-toggle-btn" title="API Settings">⚙️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- API Settings Panel (Hidden by default) -->
+    <div id="settings-panel" class="settings-panel hidden">
+        <div class="settings-content">
+            <h3>API Configuration</h3>
+            <div class="form-group">
+                <label for="api-url-input">Backend API URL:</label>
+                <input type="text" id="api-url-input" value="http://localhost:5000">
+                <small>Change this if your server is running on a different port or IP.</small>
+            </div>
+            <button id="save-settings-btn" class="btn btn-secondary">Save & Recheck</button>
+        </div>
+    </div>
+
+    <main class="app-container">
+        <!-- LEFT: INPUT FORM & PRESETS -->
+        <section class="left-pane">
+            <div class="card preset-card">
+                <h3>⚡ Quick Test Presets</h3>
+                <p class="section-desc">Click a preset profile to instantly populate the form fields:</p>
+                <div class="presets-grid">
+                    <button class="preset-btn" data-preset="healthy">
+                        <span class="btn-icon">👨‍💻</span>
+                        <span class="btn-text">Healthy Engineer</span>
+                    </button>
+                    <button class="preset-btn" data-preset="insomnia">
+                        <span class="btn-icon">🩺</span>
+                        <span class="btn-text">Stressed Doctor</span>
+                    </button>
+                    <button class="preset-btn" data-preset="apnea">
+                        <span class="btn-icon">🏥</span>
+                        <span class="btn-text">Night-Shift Nurse</span>
+                    </button>
+                    <button class="preset-btn" data-preset="active">
+                        <span class="btn-icon">🏃‍♂️</span>
+                        <span class="btn-text">Active Athlete</span>
+                    </button>
+                </div>
+            </div>
+
+            <form id="analyzer-form" class="analyzer-form">
+                <!-- Section 1: Demographics -->
+                <div class="card form-card">
+                    <div class="card-header-icon">👤</div>
+                    <h2>1. Personal Profile</h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Age (Years)</label>
+                            <input type="number" id="age" name="age" min="10" max="100" placeholder="e.g. 30" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="occupation">Occupation</label>
+                            <select id="occupation" name="occupation" required>
+                                <option value="" disabled selected>Select Occupation</option>
+                                <option value="Accountant">Accountant</option>
+                                <option value="Doctor">Doctor</option>
+                                <option value="Engineer">Engineer</option>
+                                <option value="Lawyer">Lawyer</option>
+                                <option value="Manager">Manager</option>
+                                <option value="Nurse">Nurse</option>
+                                <option value="Student>Sales Representative</option>
+                                <option value="Salesperson">student</option>
+                                <option value="Scientist">Scientist</option>
+                                <option value="Software Engineer">Software Engineer</option>
+                                <option value="Teacher">Teacher</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bmi_category">BMI Category</label>
+                            <select id="bmi_category" name="bmi_category" required>
+                                <option value="" disabled selected>Select BMI Category</option>
+                                <option value="Normal">Normal</option>
+                                <option value="Normal Weight">Normal Weight</option>
+                                <option value="Overweight">Overweight</option>
+                                <option value="Obese">Obese</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Sleep & Activity Metrics -->
+                <div class="card form-card">
+                    <div class="card-header-icon">⚡</div>
+                    <h2>2. Sleep & Activity</h2>
+                    
+                    <div class="form-group slider-group">
+                        <div class="slider-label-row">
+                            <label for="sleep_duration">Sleep Duration (Hours)</label>
+                            <span class="slider-value" id="sleep_duration_val">7.0 hrs</span>
+                        </div>
+                        <input type="range" id="sleep_duration" name="sleep_duration" min="4.0" max="10.0" step="0.1" value="7.0">
+                    </div>
+
+                    <div class="form-group slider-group">
+                        <div class="slider-label-row">
+                            <label for="quality_of_sleep">Quality of Sleep (1 - 10)</label>
+                            <span class="slider-value" id="quality_of_sleep_val">7 / 10</span>
+                        </div>
+                        <input type="range" id="quality_of_sleep" name="quality_of_sleep" min="1" max="10" step="1" value="7">
+                        <div class="slider-ticks">
+                            <span>Poor</span>
+                            <span>Fair</span>
+                            <span>Excellent</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group slider-group">
+                        <div class="slider-label-row">
+                            <label for="stress_level">Stress Level (1 - 10)</label>
+                            <span class="slider-value" id="stress_level_val">5 / 10</span>
+                        </div>
+                        <input type="range" id="stress_level" name="stress_level" min="1" max="10" step="1" value="5">
+                        <div class="slider-ticks">
+                            <span>Low</span>
+                            <span>Moderate</span>
+                            <span>High</span>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="physical_activity_level">Physical Activity (mins/day)</label>
+                            <input type="number" id="physical_activity_level" name="physical_activity_level" min="0" max="240" placeholder="e.g. 60" required>
+                            <small class="helper-text">Exercises, sports, brisk walking etc.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="daily_steps">Daily Steps</label>
+                            <input type="number" id="daily_steps" name="daily_steps" min="0" max="30000" placeholder="e.g. 8000" required>
+                            <small class="helper-text">Average step count per day.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Vitals & Blood Pressure -->
+                <div class="card form-card">
+                    <div class="card-header-icon">❤️</div>
+                    <h2>3. Health Vitals</h2>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="blood_pressure">Blood Pressure (Systolic/Diastolic)</label>
+                            <input type="text" id="blood_pressure" name="blood_pressure" placeholder="e.g. 120/80" required pattern="^\d{2,3}\/\d{2,3}$">
+                            <small class="helper-text">Format must be like: 120/80</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="heart_rate">Heart Rate (BPM)</label>
+                            <input type="number" id="heart_rate" name="heart_rate" min="40" max="150" placeholder="e.g. 72" required>
+                            <small class="helper-text">Resting heart rate in beats/min.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-btn">
+                    <span class="btn-text">Predict Sleep Health Status 🚀</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </form>
+        </section>
+
+        <!-- RIGHT: RESULTS PANEL -->
+        <section class="right-pane">
+            <div id="results-display-area" class="results-display-area">
+                <!-- State 1: Welcome/Idle -->
+                <div id="result-idle" class="result-state-card active">
+                    <div class="idle-graphic">
+                        <div class="pulsing-moon">🌙</div>
+                        <div class="z-animations">
+                            <span>Z</span>
+                            <span>z</span>
+                            <span>z</span>
+                        </div>
+                    </div>
+                    <h2>Ready to Analyze</h2>
+                    <p>Enter your lifestyle parameters in the form on the left, or select one of our pre-configured profiles for a quick demonstration.</p>
+                    <p class="highlight-note">We will check your data against two AI models: a Machine Learning model (Logistic Regression) and a Deep Learning model (LSTM) for high-accuracy consensus.</p>
+                </div>
+
+                <!-- State 2: Loading -->
+                <div id="result-loading" class="result-state-card">
+                    <div class="radar-spinner">
+                        <div class="circle"></div>
+                        <div class="circle"></div>
+                        <div class="circle"></div>
+                    </div>
+                    <h2>Running AI Analysis...</h2>
+                    <p>Passing features to Machine Learning & Deep Learning models</p>
+                    <div class="shimmer-lines">
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                        <div class="shimmer-line"></div>
+                    </div>
+                </div>
+
+                <!-- State 3: Errors -->
+                <div id="result-error" class="result-state-card error-card">
+                    <div class="error-icon">⚠️</div>
+                    <h2 id="error-title">Analysis Failed</h2>
+                    <p id="error-message">Unable to connect to the backend prediction service. Make sure your Python Flask app is running on port 5000.</p>
+                    <button id="retry-status-btn" class="btn btn-secondary">Retry Server Connection</button>
+                </div>
+
+                <!-- State 4: Actual Predictions Showcase -->
+                <div id="result-success" class="result-state-card">
+                    <div class="results-header">
+                        <div class="consensus-badge" id="consensus-status">Models In Agreement</div>
+                        <h2>Diagnostic Report</h2>
+                    </div>
+
+                    <div class="models-comparison-grid">
+                        <!-- ML Model Result -->
+                        <div class="model-result-card ml-card">
+                            <div class="model-badge">Machine Learning</div>
+                            <h3>Logistic Regression</h3>
+                            <div class="prediction-label" id="ml-prediction-label">None</div>
+                            
+                            <div class="probability-breakdown">
+                                <h4>Confidence Scores:</h4>
+                                <div class="prob-row">
+                                    <span>None</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="ml-prob-none" style="width: 0%"></div>
+                                    </div>
+                                    <span class="prob-val" id="ml-prob-none-text">0%</span>
+                                </div>
+                                <div class="prob-row">
+                                    <span>Insomnia</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="ml-prob-insomnia" style="width: 0%"></div>
+                                    </div>
+                                    <span class="prob-val" id="ml-prob-insomnia-text">0%</span>
+                                </div>
+                                <div class="prob-row">
+                                    <span>Sleep Apnea</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="ml-prob-apnea" style="width: 0%"></div>
+                                    </div>
+                                    <span class="prob-val" id="ml-prob-apnea-text">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DL Model Result -->
+                        <div class="model-result-card dl-card">
+                            <div class="model-badge">Deep Learning</div>
+                            <h3>LSTM Neural Network</h3>
+                            <div class="prediction-label" id="dl-prediction-label">None</div>
+                            
+                            <div class="probability-breakdown">
+                                <h4>Confidence Scores:</h4>
+                                <div class="prob-row">
+                                    <span>None</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="dl-prob-none" style="width: 0%"></div>
+                                    </div>
+                                    <span class="prob-val" id="dl-prob-none-text">0%</span>
+                                </div>
+                                <div class="prob-row">
+                                    <span>Insomnia</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="dl-prob-insomnia" style="width: 0%"></div>
+                                    </div>
+                                    <span class="prob-val" id="dl-prob-insomnia-text">0%</span>
+                                </div>
+                                <div class="prob-row">
+                                    <span>Sleep Apnea</span>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar" id="dl-prob-apnea" style="width: 0%"></div>
+                                    </div>
+                                    <span class="prob-val" id="dl-prob-apnea-text">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personalized Lifestyle Advice Card -->
+                    <div class="card advice-card" id="personalized-advice">
+                        <div class="advice-header">
+                            <span class="advice-icon">💡</span>
+                            <h3>Personalized Sleep & Health Advice</h3>
+                        </div>
+                        <p id="advice-summary" class="advice-summary">Based on your predictions and lifestyle, here are some actionable recommendations to improve your sleep health:</p>
+                        <ul class="advice-list" id="advice-list-items">
+                            <!-- JS will dynamically inject items here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Sleep Health & Lifestyle Analyzer © 2026. Built with Vanilla Web Tech. Connected to ML/DL Backend Server.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
